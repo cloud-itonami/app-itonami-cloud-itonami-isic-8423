@@ -1,0 +1,90 @@
+{
+  "ontologyRid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-cloud-itonami-isic-842-v1",
+  "ontologyApiName": "cloudItonamiAppItonamiCloudItonamiIsic8423",
+  "ontologySha256": "e4fb243bcd661a06e3157490dff928ba2422cd4868e214992d57a085a2e3a2bb",
+  "ontologyMetadataSha256": "15874f9abd7b3055b0cd0f5522ba3c3c05817940bab7ad9003dd7240e2f17a90",
+  "sdkTreeSha256": "afd488cbcebe0fea5efd5b5ce1f68fec307260b0bfde6d48217cc9ae16a6b150",
+  "fileCount": 20,
+  "files": [
+    {
+      "path": "sdk/OntologyMetadata.ts",
+      "sha256": "5d40ec45c1c2298753f15896f139bd7f90c28cadad1bfc4aeab9b2ac5baed134"
+    },
+    {
+      "path": "sdk/index.ts",
+      "sha256": "2eaed261ba04b6b8e6f36e3193f8f51827b34ed1575bd60aea1253be2d295fb0"
+    },
+    {
+      "path": "sdk/ontology/actions.ts",
+      "sha256": "f81fd547b193996eb59e01239146066ff99771aa7afbb06ec73718412555a6d2"
+    },
+    {
+      "path": "sdk/ontology/actions/allocateResource.ts",
+      "sha256": "3fd478ac1b0baabf0f5c5ac348431eabae1898ffcad18b1b132f9b334be70873"
+    },
+    {
+      "path": "sdk/ontology/actions/flagStatisticalAnomaly.ts",
+      "sha256": "02150f62169063c0292b852ae38deb43e9c1b8f0cad0ad130f12204eb37bff35"
+    },
+    {
+      "path": "sdk/ontology/actions/logIncidentReport.ts",
+      "sha256": "638c3b38641cd885be8a7421994b56169cd464f03c3f4a2c023edc9917286bdb"
+    },
+    {
+      "path": "sdk/ontology/actions/processRecordsRequest.ts",
+      "sha256": "aba3609cd5e0fa5535ef08588a707597d4168621afe1cad0205e2590c9b9b26e"
+    },
+    {
+      "path": "sdk/ontology/actions/recordAuditEntry.ts",
+      "sha256": "6d1951eadef5d9f1e1e2ecbe2d6f6110074871fc3d39cb84e64bfa7749e0eddc"
+    },
+    {
+      "path": "sdk/ontology/actions/updateGovernorPolicy.ts",
+      "sha256": "49af9a2d165f34e20c7c92f92aac7f85aa2847148fad239c755e5159c84ed713"
+    },
+    {
+      "path": "sdk/ontology/agents.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "sdk/ontology/interfaces.ts",
+      "sha256": "880015bae18831f601d8d4b2bac91a534e2cc2b1b79c6e75658dbf90cf86e3b5"
+    },
+    {
+      "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
+      "sha256": "74a3dab6651220cc306455fbb5cae94ed233b93b8ef78f6786b9edc5a188c9a4"
+    },
+    {
+      "path": "sdk/ontology/objects.ts",
+      "sha256": "54098a1cf3e29cb59177899a562217093148caeeac0de1837b120cc32131e898"
+    },
+    {
+      "path": "sdk/ontology/objects/AnomalyFlag.ts",
+      "sha256": "02d92e3ea2a3770cc27292305d952790798f99187193093c1335dec26264c372"
+    },
+    {
+      "path": "sdk/ontology/objects/AuditEntry.ts",
+      "sha256": "396f8bba8e1d829ca7328dea7b6f38ad5ddbeaad3a4ccb70d9eb141a9e6cc9c9"
+    },
+    {
+      "path": "sdk/ontology/objects/IncidentReport.ts",
+      "sha256": "40fce588631eb84cee0e66bf2deb86cf56b12eb1168829ab55033399972b7d1a"
+    },
+    {
+      "path": "sdk/ontology/objects/RecordsRequest.ts",
+      "sha256": "51b0aca4eccb7299ac63d07b4f4585c4e174210b13ba3ffd2ee69c84b034aef0"
+    },
+    {
+      "path": "sdk/ontology/objects/ResourceSchedule.ts",
+      "sha256": "3530b544c4d581561cf0320f5a73aeb49ffc4a292040980f1d997ccac01522b2"
+    },
+    {
+      "path": "sdk/ontology/objects/SafetyGovernorPolicy.ts",
+      "sha256": "4811ccad518410ca633b4ec04b2fee73cbf3aca20a4f7fe72001610ce8ebd163"
+    },
+    {
+      "path": "sdk/ontology/queries.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    }
+  ]
+}
