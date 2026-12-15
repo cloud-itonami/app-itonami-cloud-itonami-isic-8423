@@ -1,0 +1,122 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-cloud-itonami-isic-8423
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.publicsafetyadminops.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-cloud-itonami-isic-8423")
+  (:iri-base "https://itonami.cloud/ns/public-safety-admin-ops#")
+
+  (class :public-safety-admin-ops/IncidentReport
+    (:extends [:kotoba/Resource])
+    (:implements [:public-safety-admin-ops/DomainGovernedArtifact])
+    (:primary-key :public-safety-admin-ops/entityId)
+    (:required [:public-safety-admin-ops/entityId :public-safety-admin-ops/incidentCode :public-safety-admin-ops/reportTimestamp :public-safety-admin-ops/severityLevel :public-safety-admin-ops/isResolved :public-safety-admin-ops/notes])
+    (:invariant "Every action targeting an objectType must have a corresponding allowedActions entry in the active SafetyGovernorPolicy.")
+    (:meaning "Enforces that no administrative action proceeds without governor policy approval."))
+
+  (class :public-safety-admin-ops/RecordsRequest
+    (:extends [:kotoba/Resource])
+    (:implements [:public-safety-admin-ops/DomainGovernedArtifact])
+    (:primary-key :public-safety-admin-ops/entityId)
+    (:required [:public-safety-admin-ops/entityId :public-safety-admin-ops/requesterName :public-safety-admin-ops/requestDate :public-safety-admin-ops/scopeDescription :public-safety-admin-ops/status :public-safety-admin-ops/processingDays])
+    (:invariant "AuditEntry records are immutable once written; no update action may modify an existing AuditEntry.")
+    (:meaning "Maintains an append-only, tamper-evident record of all administrative operations."))
+
+  (class :public-safety-admin-ops/ResourceSchedule
+    (:extends [:kotoba/Resource])
+    (:implements [:public-safety-admin-ops/DomainGovernedArtifact])
+    (:primary-key :public-safety-admin-ops/entityId)
+    (:required [:public-safety-admin-ops/entityId :public-safety-admin-ops/resourceType :public-safety-admin-ops/allocationDate :public-safety-admin-ops/durationHours :public-safety-admin-ops/isActive :public-safety-admin-ops/assignedUnit])
+    (:invariant "AnomalyFlag.isEscalated must be true before any RecordsRequest is created from an anomaly; no tactical action may be derived from an anomaly")
+    (:meaning "Ensures statistical anomalies never trigger automated enforcement actions."))
+
+  (class :public-safety-admin-ops/AnomalyFlag
+    (:extends [:kotoba/Resource])
+    (:implements [:public-safety-admin-ops/DomainGovernedArtifact])
+    (:primary-key :public-safety-admin-ops/entityId)
+    (:required [:public-safety-admin-ops/entityId :public-safety-admin-ops/flagSource :public-safety-admin-ops/detectionTimestamp :public-safety-admin-ops/confidenceScore :public-safety-admin-ops/isEscalated :public-safety-admin-ops/anomalyCategory])
+    (:invariant "No objectType or actionType in this ontology may reference enforcement, investigation, arrest, detention, or tactical resource deployment.")
+    (:meaning "Permanently excludes enforcement, investigation, and tactical decision-making from the ontology."))
+
+  (class :public-safety-admin-ops/AuditEntry
+    (:extends [:kotoba/Resource])
+    (:implements [:public-safety-admin-ops/DomainGovernedArtifact])
+    (:primary-key :public-safety-admin-ops/entityId)
+    (:required [:public-safety-admin-ops/entityId :public-safety-admin-ops/actorIdentity :public-safety-admin-ops/actionTimestamp :public-safety-admin-ops/actionType :public-safety-admin-ops/governorApproval :public-safety-admin-ops/complianceTag])
+    (:invariant "RecordsRequest.processingDays must not exceed the statutory maximum defined in the active SafetyGovernorPolicy.")
+    (:meaning "Guarantees that all public records requests are processed within defined administrative timelines."))
+
+  (class :public-safety-admin-ops/SafetyGovernorPolicy
+    (:extends [:kotoba/Resource])
+    (:implements [:public-safety-admin-ops/DomainGovernedArtifact])
+    (:primary-key :public-safety-admin-ops/entityId)
+    (:required [:public-safety-admin-ops/entityId :public-safety-admin-ops/policyName :public-safety-admin-ops/allowedActions :public-safety-admin-ops/forbiddenActions :public-safety-admin-ops/isActive :public-safety-admin-ops/lastModified])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "Policy definition governing what the administrative actor is permitted to do."))
+
+  (relation :public-safety-admin-ops/incidentHasAuditEntry
+    (:from :public-safety-admin-ops/IncidentReport)
+    (:to :public-safety-admin-ops/AuditEntry)
+    (:foreign-key :public-safety-admin-ops/entityId))
+
+  (relation :public-safety-admin-ops/recordsRequestReferencesIncident
+    (:from :public-safety-admin-ops/RecordsRequest)
+    (:to :public-safety-admin-ops/IncidentReport)
+    (:foreign-key :public-safety-admin-ops/entityId))
+
+  (relation :public-safety-admin-ops/resourceScheduleLinkedToAnomaly
+    (:from :public-safety-admin-ops/ResourceSchedule)
+    (:to :public-safety-admin-ops/AnomalyFlag)
+    (:foreign-key :public-safety-admin-ops/entityId))
+
+  (relation :public-safety-admin-ops/governorPolicyGovernsAudit
+    (:from :public-safety-admin-ops/SafetyGovernorPolicy)
+    (:to :public-safety-admin-ops/AuditEntry)
+    (:foreign-key :public-safety-admin-ops/entityId))
+
+  (relation :public-safety-admin-ops/anomalyFlagEscalatedToRecordsRequest
+    (:from :public-safety-admin-ops/AnomalyFlag)
+    (:to :public-safety-admin-ops/RecordsRequest)
+    (:foreign-key :public-safety-admin-ops/entityId))
+
+  (action :public-safety-admin-ops/log-incident-report
+    (:target :public-safety-admin-ops/IncidentReport)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Creates a new clerical incident report record under governor approval."))
+
+  (action :public-safety-admin-ops/process-records-request
+    (:target :public-safety-admin-ops/RecordsRequest)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Advances the processing status of a public records request."))
+
+  (action :public-safety-admin-ops/allocate-resource
+    (:target :public-safety-admin-ops/ResourceSchedule)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Creates or updates a non-tactical resource scheduling entry."))
+
+  (action :public-safety-admin-ops/flag-statistical-anomaly
+    (:target :public-safety-admin-ops/AnomalyFlag)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Records a detected statistical anomaly for human analyst escalation."))
+
+  (action :public-safety-admin-ops/record-audit-entry
+    (:target :public-safety-admin-ops/AuditEntry)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Appends an immutable audit trail entry for any administrative action."))
+
+  (action :public-safety-admin-ops/update-governor-policy
+    (:target :public-safety-admin-ops/SafetyGovernorPolicy)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Modifies the allowed or forbidden action lists in a governor policy."))
+
+)
