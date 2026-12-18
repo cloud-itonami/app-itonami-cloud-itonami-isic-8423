@@ -1,8 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { IncidentReport } from './IncidentReport.js';
-import type { AnomalyFlag } from './AnomalyFlag.js';
+import type { Isic8423ConceptNode } from './Isic8423ConceptNode.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -16,27 +15,40 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace RecordsRequest {
+export namespace Isic8423CrosswalkEdge {
   export type PropertyKeys =
+    | 'canonicalTargetId'
+    | 'conceptNodeId'
     | 'createdAt'
+    | 'crosswalkEdgeId'
     | 'egressPermitted'
-    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'processingDays'
-    | 'requestDate'
-    | 'requesterName'
-    | 'scopeDescription'
-    | 'status'
+    | 'mappingRelation'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'targetConceptCode'
+    | 'targetSchemeCode'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly anomalyFlag: $SingleLinkAccessor<AnomalyFlag>;
-    readonly referencedIncidents: IncidentReport.ObjectSet;
+    readonly sourceConcept: $SingleLinkAccessor<Isic8423ConceptNode>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ConceptNodeId'
+     */
+    readonly conceptNodeId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -46,15 +58,15 @@ export namespace RecordsRequest {
     /**
      *   property status: active
      *
-     *   display name: 'EgressPermitted'
+     *   display name: 'CrosswalkEdgeId'
      */
-    readonly egressPermitted: $PropType['boolean'] | undefined;
+    readonly crosswalkEdgeId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'EntityId'
+     *   display name: 'EgressPermitted'
      */
-    readonly entityId: $PropType['string'];
+    readonly egressPermitted: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
@@ -70,33 +82,33 @@ export namespace RecordsRequest {
     /**
      *   property status: active
      *
-     *   display name: 'ProcessingDays'
+     *   display name: 'MappingRelation'
      */
-    readonly processingDays: $PropType['integer'] | undefined;
+    readonly mappingRelation: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RequestDate'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly requestDate: $PropType['timestamp'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RequesterName'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly requesterName: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ScopeDescription'
+     *   display name: 'TargetConceptCode'
      */
-    readonly scopeDescription: $PropType['string'] | undefined;
+    readonly targetConceptCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'Status'
+     *   display name: 'TargetSchemeCode'
      */
-    readonly status: $PropType['string'] | undefined;
+    readonly targetSchemeCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -112,35 +124,35 @@ export namespace RecordsRequest {
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<RecordsRequest, RecordsRequest.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isic8423CrosswalkEdge, Isic8423CrosswalkEdge.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof RecordsRequest.Props = keyof RecordsRequest.Props,
-  > = $Osdk.Instance<RecordsRequest, OPTIONS, K>;
+    K extends keyof Isic8423CrosswalkEdge.Props = keyof Isic8423CrosswalkEdge.Props,
+  > = $Osdk.Instance<Isic8423CrosswalkEdge, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof RecordsRequest.Props = keyof RecordsRequest.Props,
+    K extends keyof Isic8423CrosswalkEdge.Props = keyof Isic8423CrosswalkEdge.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface RecordsRequest extends $ObjectTypeDefinition {
+export interface Isic8423CrosswalkEdge extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'RecordsRequest';
-  primaryKeyApiName: 'entityId';
+  apiName: 'Isic8423CrosswalkEdge';
+  primaryKeyApiName: 'crosswalkEdgeId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: RecordsRequest.ObjectSet;
-    props: RecordsRequest.Props;
-    linksType: RecordsRequest.Links;
-    strictProps: RecordsRequest.StrictProps;
-    requiredProps: 'entityId';
-    apiName: 'RecordsRequest';
-    description: 'A formal request for access to public safety administrative records.';
-    displayName: 'Public Records Request';
+    objectSet: Isic8423CrosswalkEdge.ObjectSet;
+    props: Isic8423CrosswalkEdge.Props;
+    linksType: Isic8423CrosswalkEdge.Links;
+    strictProps: Isic8423CrosswalkEdge.StrictProps;
+    requiredProps: 'crosswalkEdgeId';
+    apiName: 'Isic8423CrosswalkEdge';
+    description: 'Deterministic typed crosswalk link connecting ISIC-8423 concepts to external registries.';
+    displayName: 'ISIC-8423 Crosswalk Edge';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -148,19 +160,30 @@ export interface RecordsRequest extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      anomalyFlag: $ObjectMetadata.Link<AnomalyFlag, false>;
-      referencedIncidents: $ObjectMetadata.Link<IncidentReport, true>;
+      sourceConcept: $ObjectMetadata.Link<Isic8423ConceptNode, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'entityId';
+    primaryKeyApiName: 'crosswalkEdgeId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ConceptNodeId'
+       */
+      conceptNodeId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -170,15 +193,15 @@ export interface RecordsRequest extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EgressPermitted'
+       *   display name: 'CrosswalkEdgeId'
        */
-      egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
+      crosswalkEdgeId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'EntityId'
+       *   display name: 'EgressPermitted'
        */
-      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -194,33 +217,33 @@ export interface RecordsRequest extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'ProcessingDays'
+       *   display name: 'MappingRelation'
        */
-      processingDays: $PropertyDef<'integer', 'nullable', 'single'>;
+      mappingRelation: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RequestDate'
+       *   display name: 'OntologyVerificationState'
        */
-      requestDate: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RequesterName'
+       *   display name: 'RepositoryAnchorId'
        */
-      requesterName: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ScopeDescription'
+       *   display name: 'TargetConceptCode'
        */
-      scopeDescription: $PropertyDef<'string', 'nullable', 'single'>;
+      targetConceptCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'Status'
+       *   display name: 'TargetSchemeCode'
        */
-      status: $PropertyDef<'string', 'nullable', 'single'>;
+      targetSchemeCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -234,21 +257,21 @@ export interface RecordsRequest extends $ObjectTypeDefinition {
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
     };
-    rid: 'ri.RecordsRequest';
+    rid: 'ri.Isic8423CrosswalkEdge';
     status: 'ACTIVE';
-    titleProperty: 'entityId';
+    titleProperty: 'crosswalkEdgeId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const RecordsRequest = {
+export const Isic8423CrosswalkEdge = {
   type: 'object',
-  apiName: 'RecordsRequest',
+  apiName: 'Isic8423CrosswalkEdge',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'entityId',
+  primaryKeyApiName: 'crosswalkEdgeId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.RecordsRequest',
+    rid: 'ri.Isic8423CrosswalkEdge',
   },
-} satisfies RecordsRequest & { internalDoNotUseMetadata: { rid: string } } as RecordsRequest;
+} satisfies Isic8423CrosswalkEdge & { internalDoNotUseMetadata: { rid: string } } as Isic8423CrosswalkEdge;

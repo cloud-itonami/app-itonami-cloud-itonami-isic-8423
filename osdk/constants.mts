@@ -1,11 +1,33 @@
 export const REPO_FULL_NAME = "cloud-itonami/app-itonami-cloud-itonami-isic-8423" as const;
 export const ONTOLOGY_RID = "ri.ontology.main.ontology.cloud-itonami-app-itonami-cloud-itonami-isic-842-v1" as const;
-export const ONTOLOGY_NAMESPACE = "cloud.itonami.publicsafetyadminops" as const;
+export const ONTOLOGY_NAMESPACE = "cloud.itonami.isic8423" as const;
 export const ONTOLOGY_API_NAME = "cloudItonamiAppItonamiCloudItonamiIsic8423" as const;
-export const ONTOLOGY_DISPLAY_NAME = "Public Safety Administrative Operations" as const;
-export const ONTOLOGY_SUMMARY = "Ontology for ISIC Rev.5 8423 administrative back-office operations: incident intake, records requests, resource scheduling, anomaly flagging, and audit trail under governor-gated actor control." as const;
-export const INTERFACE_API_NAME = "DomainGovernedArtifact" as const;
-export const SDK_PACKAGE_NAME = "@itonami/public-safety-admin-ops-osdk/1" as const;
+export const ONTOLOGY_DISPLAY_NAME = "ISIC-8423 Canonical Taxonomy" as const;
+export const ONTOLOGY_SUMMARY = "ISIC-8423: cloud-itonami-isic-8423" as const;
+export const INTERFACE_API_NAME = "gov.DomainGovernedArtifact" as const;
+export const CROSS_ONTOLOGY_MODE = true as const;
+export const ONTOLOGY_VERIFICATION_STATE = "confirmed" as const;
+export const CANONICAL_PARENT_OBJECT = "oac.BunruiTaikeiScheme" as const;
+export const CANONICAL_PARENT_INTERFACE = "oac.SangyoKeizaiBunrui" as const;
+export const IMPORTED_ONTOLOGY_REFS = ["west-manifest.governance-core (gov.DomainGovernedArtifact, gov.RepositoryAnchor)","itonami.oac.keisan.shushu (oac.BunruiTaikeiScheme)"] as const;
+export const CROSS_ONTOLOGY_LINKS = [
+  {
+    "apiName": "isic8423ToRepositoryAnchor",
+    "fromObject": "Isic8423SchemeEntry",
+    "targetObject": "gov.RepositoryAnchor",
+    "targetOntology": "west-manifest.governance-core",
+    "foreignKey": "repositoryAnchorId"
+  },
+  {
+    "apiName": "isic8423ToCanonicalParent",
+    "fromObject": "Isic8423SchemeEntry",
+    "targetObject": "oac.BunruiTaikeiScheme",
+    "targetOntology": "itonami.oac.keisan.shushu",
+    "foreignKey": "canonicalTargetId"
+  }
+] as const;
+export const MD_DOCS_INDEXED = 11 as const;
+export const SDK_PACKAGE_NAME = "@itonami/isic-8423-osdk/1" as const;
 export const GREEN_CROSS_ADR = "ADR-2608130100" as const;
 export const CREDENTIAL_CARDS_ADR = "ADR-0093" as const;
 export const RESERVED_YATAVERSE_PORT = 8788 as const;
@@ -17,37 +39,23 @@ export const GOVERNANCE_STATUSES = ["admitted", "passed", "recorded", "blocked"]
 export type GovernanceStatus = (typeof GOVERNANCE_STATUSES)[number];
 
 export const OBJECT_TYPE_PRIMARY_KEYS = {
-  "IncidentReport": "entityId",
-  "RecordsRequest": "entityId",
-  "ResourceSchedule": "entityId",
-  "AnomalyFlag": "entityId",
-  "AuditEntry": "entityId",
-  "SafetyGovernorPolicy": "entityId"
+  "Isic8423SchemeEntry": "schemeEntryId",
+  "Isic8423ConceptNode": "conceptNodeId",
+  "Isic8423CrosswalkEdge": "crosswalkEdgeId",
+  "Isic8423Receipt": "receiptId"
 } as const;
 export const ACTION_BINDINGS = {
-  "log-incident-report": {
-    "objectType": "IncidentReport",
-    "primaryKey": "entityId"
+  "confirm-taxonomy-scheme": {
+    "objectType": "Isic8423SchemeEntry",
+    "primaryKey": "schemeEntryId"
   },
-  "process-records-request": {
-    "objectType": "RecordsRequest",
-    "primaryKey": "entityId"
+  "register-concept-node": {
+    "objectType": "Isic8423ConceptNode",
+    "primaryKey": "conceptNodeId"
   },
-  "allocate-resource": {
-    "objectType": "ResourceSchedule",
-    "primaryKey": "entityId"
-  },
-  "flag-statistical-anomaly": {
-    "objectType": "AnomalyFlag",
-    "primaryKey": "entityId"
-  },
-  "record-audit-entry": {
-    "objectType": "AuditEntry",
-    "primaryKey": "entityId"
-  },
-  "update-governor-policy": {
-    "objectType": "SafetyGovernorPolicy",
-    "primaryKey": "entityId"
+  "record-crosswalk-edge": {
+    "objectType": "Isic8423CrosswalkEdge",
+    "primaryKey": "crosswalkEdgeId"
   }
 } as const;
 export type ActionApiName = keyof typeof ACTION_BINDINGS;
